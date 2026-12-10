@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-10 14:35:22",
+ "generated_at": "2026-12-10 14:38:37",
  "account": {
   "type": "demo",
   "currency": "USD",
   "leverage": 1000
  },
  "metrics": {
-  "return_pct": -20.3,
-  "floating_pct": -0.009,
+  "return_pct": -20.29,
+  "floating_pct": -0.004,
   "drawdown_pct": 0.03,
   "max_drawdown_pct": 101.57,
   "win_rate": 61.8,
@@ -280,7 +280,7 @@
   },
   {
    "d": "2026-12-10 14:00",
-   "v": 79.7
+   "v": 79.71
   }
  ],
  "monthly": [
@@ -295,10 +295,10 @@
    "side": "sell",
    "volume": 0.01,
    "open_price": 3773.088,
-   "current": 3776.26,
+   "current": 3775.11,
    "sl": null,
    "tp": 3773.384,
-   "pnl": -3.17,
+   "pnl": -2.02,
    "open_time": "2026-12-10 14:31:46"
   },
   {
@@ -306,10 +306,10 @@
    "side": "sell",
    "volume": 0.01,
    "open_price": 3774.88,
-   "current": 3776.26,
+   "current": 3775.11,
    "sl": null,
    "tp": 3773.384,
-   "pnl": -1.38,
+   "pnl": -0.23,
    "open_time": "2026-12-10 14:33:03"
   }
  ],
