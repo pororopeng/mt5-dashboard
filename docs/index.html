@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XAUUSD · 交易数据看板</title>
+<meta name="description" content="只读交易数据看板：净值曲线、持仓与成交统计">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div>
+      <h1>XAUUSD · 交易数据</h1>
+      <p class="meta">
+        <span id="acctBadge" class="badge">—</span>
+        <span id="leverage">—</span>
+      </p>
+    </div>
+    <div class="stamp">
+      <span class="label">数据更新</span>
+      <span id="genTime" class="mono">—</span>
+    </div>
+  </header>
+
+  <section id="cards" class="cards"></section>
+
+  <section class="grid">
+    <article class="panel span2">
+      <div class="panel-head">
+        <h2>净值曲线</h2>
+        <span class="hint"><i class="lg lg-line"></i>净值 <i class="lg lg-dash"></i>入金线（净值 / 累计入金，%）</span>
+      </div>
+      <div class="chart-wrap tall"><canvas id="equityChart"></canvas></div>
+    </article>
+    <article class="panel">
+      <div class="panel-head"><h2>月度收益</h2><span class="hint">占入金 %</span></div>
+      <div class="chart-wrap tall"><canvas id="monthlyChart"></canvas></div>
+    </article>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>当前持仓</h2><span id="posCount" class="hint"></span>
+    </div>
+    <div class="table-wrap"><table id="posTable"></table></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>最近成交</h2><span class="hint">最近 100 笔平仓</span>
+    </div>
+    <div class="table-wrap"><table id="tradeTable"></table></div>
+  </section>
+
+  <footer class="foot">
+    数据来自本机 MT5 终端，只读读取成交流水；账户号与余额已隐藏。收益按累计入金折算，仅供参考，不构成投资建议。
+  </footer>
+</div>
+<script src="vendor/chart.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

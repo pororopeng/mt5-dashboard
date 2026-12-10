@@ -1,0 +1,13 @@
+exporter/snapshots.csv
+exporter/local_config.json
+__pycache__/
+*.pyc
+.venv/
+# never publish EA sources, binaries or preset files
+*.mq5
+*.mqh
+*.mq4
+*.mqproj
+*.ex5
+*.ex4
+*.set

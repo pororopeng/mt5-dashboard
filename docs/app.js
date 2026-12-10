@@ -1,0 +1,190 @@
+const $ = (sel) => document.querySelector(sel);
+
+const fmtInt = (n) => Number(n).toLocaleString("zh-CN");
+const fmtPct = (v, d = 2) => (v == null ? "—" : (v > 0 ? "+" : "") + Number(v).toFixed(d) + "%");
+const fmtUsd = (v) => {
+  if (v == null) return "—";
+  const s = Math.abs(v).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return (v < 0 ? "-" : v > 0 ? "+" : "") + "$" + s;
+};
+const fmtPrice = (v) => (v == null ? "—" : Number(v).toFixed(3).replace(/0+$/, "").replace(/\.$/, ""));
+const fmtVol = (v) => (v == null ? "—" : Number(v).toFixed(2));
+const fmtHold = (m) => {
+  if (m == null) return "—";
+  if (m < 1) return Math.round(m * 60) + "s";
+  if (m < 60) return m.toFixed(m < 10 ? 1 : 0) + "m";
+  return (m / 60).toFixed(1) + "h";
+};
+const shortTime = (s) => (s ? s.slice(5, 16) : "—");
+const signCls = (v) => (v > 0 ? "pos" : v < 0 ? "neg" : "");
+
+const charts = {};
+
+function renderHeader(d) {
+  const a = d.account || {};
+  const badge = $("#acctBadge");
+  badge.textContent = a.type === "real" ? "实盘" : "模拟验证";
+  badge.className = "badge" + (a.type === "real" ? " real" : "");
+  $("#leverage").textContent = `${a.currency || ""} · 杠杆 1:${a.leverage || "—"}`;
+  $("#genTime").textContent = d.generated_at || "—";
+}
+
+function renderCards(d) {
+  const m = d.metrics || {};
+  const cards = [
+    ["累计收益", fmtPct(m.return_pct), `浮动 ${fmtPct(m.floating_pct, 3)}`, signCls(m.return_pct)],
+    ["最大回撤", m.max_drawdown_pct == null ? "—" : m.max_drawdown_pct.toFixed(2) + "%", `当前 ${(m.drawdown_pct ?? 0).toFixed(2)}%`, "neg"],
+    ["胜率", m.win_rate == null ? "—" : m.win_rate.toFixed(2) + "%", `${fmtInt(m.trades || 0)} 笔平仓`, ""],
+    ["盈亏比", m.profit_factor == null ? "—" : m.profit_factor.toFixed(2), "盈利总额 / 亏损总额", m.profit_factor != null && m.profit_factor < 1 ? "neg" : "pos"],
+    ["平均盈利", fmtUsd(m.avg_win), `平均亏损 ${fmtUsd(m.avg_loss)}`, "pos"],
+    ["最大连亏", `${m.max_consec_losses ?? "—"} 笔`, `最大连盈 ${m.max_consec_wins ?? "—"} 笔`, "neg"],
+    ["平均持仓", fmtHold(m.avg_hold_min), `最大单笔 ${fmtUsd(m.largest_loss)}`, ""],
+  ];
+  $("#cards").innerHTML = cards
+    .map(([k, v, s, cls]) => `<div class="card"><span class="k">${k}</span><span class="v ${cls}">${v}</span><span class="s">${s}</span></div>`)
+    .join("");
+}
+
+const GRID = "rgba(148,163,184,.08)";
+const TICK = "#8b94a7";
+
+function shortTick(s) {
+  if (typeof s !== "string") return s;
+  return s.length > 10 ? s.slice(5, 10) + " " + s.slice(11, 16) : s.slice(5);
+}
+
+function baseScale(unit) {
+  return {
+    x: {
+      grid: { display: false },
+      border: { display: false },
+      ticks: { color: TICK, font: { size: 10 }, maxTicksLimit: 7, maxRotation: 0, autoSkip: true, callback(v) { return shortTick(this.getLabelForValue(v)); } },
+    },
+    y: {
+      grid: { color: GRID },
+      border: { display: false },
+      ticks: { color: TICK, font: { size: 10 }, callback: (v) => v + unit },
+    },
+  };
+}
+
+function tooltip(unit) {
+  return {
+    backgroundColor: "rgba(15,20,32,.95)",
+    borderColor: "#2a3550",
+    borderWidth: 1,
+    titleColor: "#e6eaf2",
+    bodyColor: "#c7cedb",
+    padding: 10,
+    displayColors: false,
+    callbacks: { label: (c) => `${c.dataset.label}：${Number(c.parsed.y).toFixed(2)}${unit}` },
+  };
+}
+
+function renderCharts(d) {
+  const curve = d.equity_curve || [];
+  const labels = curve.map((p) => p.d);
+  const values = curve.map((p) => p.v);
+
+  if (charts.equity) charts.equity.destroy();
+  const eq = $("#equityChart").getContext("2d");
+  const grad = eq.createLinearGradient(0, 0, 0, 300);
+  grad.addColorStop(0, "rgba(226,177,60,.26)");
+  grad.addColorStop(1, "rgba(226,177,60,0)");
+  charts.equity = new Chart(eq, {
+    type: "line",
+    data: {
+      labels,
+      datasets: [
+        { label: "净值", data: values, borderColor: "#e2b13c", backgroundColor: grad, fill: true, tension: 0.25, pointRadius: 0, borderWidth: 2 },
+        { label: "入金线", data: labels.map(() => 100), borderColor: "rgba(148,163,184,.35)", borderDash: [4, 4], borderWidth: 1, pointRadius: 0, fill: false },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: { legend: { display: false }, tooltip: tooltip("%") },
+      scales: baseScale("%"),
+    },
+  });
+
+  const monthly = d.monthly || [];
+  if (charts.monthly) charts.monthly.destroy();
+  charts.monthly = new Chart($("#monthlyChart"), {
+    type: "bar",
+    data: {
+      labels: monthly.map((x) => x.m),
+      datasets: [{ label: "月度收益", data: monthly.map((x) => x.pct), backgroundColor: monthly.map((x) => (x.pct >= 0 ? "rgba(74,222,128,.7)" : "rgba(248,113,113,.7)")), borderRadius: 4, maxBarThickness: 46 }],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false,
+      plugins: { legend: { display: false }, tooltip: tooltip("%") },
+      scales: baseScale("%"),
+    },
+  });
+}
+
+function renderPositions(d) {
+  const rows = d.positions || [];
+  $("#posCount").textContent = `${rows.length} 个持仓`;
+  const cols = ["开仓时间", "品种", "方向", "手数", "开仓价", "现价", "浮动盈亏"];
+  const head = `<thead><tr>${cols.map((c, i) => `<th${i >= 3 && i <= 6 ? ' class="num"' : ""}>${c}</th>`).join("")}</tr></thead>`;
+  const body = rows.length
+    ? rows
+        .map(
+          (p) => `<tr>
+            <td class="mono muted">${shortTime(p.open_time)}</td>
+            <td>${p.symbol}</td>
+            <td><span class="tag ${p.side}">${p.side === "buy" ? "多" : "空"}</span></td>
+            <td class="num">${fmtVol(p.volume)}</td>
+            <td class="num">${fmtPrice(p.open_price)}</td>
+            <td class="num">${fmtPrice(p.current)}</td>
+            <td class="num ${signCls(p.pnl)}">${fmtUsd(p.pnl)}</td>
+          </tr>`
+        )
+        .join("")
+    : `<tr><td class="empty" colspan="${cols.length}">当前无持仓</td></tr>`;
+  $("#posTable").innerHTML = head + `<tbody>${body}</tbody>`;
+}
+
+function renderTrades(d) {
+  const rows = d.trades || [];
+  const cols = ["平仓时间", "品种", "方向", "手数", "开仓价", "平仓价", "持仓", "盈亏"];
+  const head = `<thead><tr>${cols.map((c, i) => `<th${i >= 3 && i <= 7 ? ' class="num"' : ""}>${c}</th>`).join("")}</tr></thead>`;
+  const body = rows.length
+    ? rows
+        .map(
+          (t) => `<tr>
+            <td class="mono muted">${shortTime(t.close_time)}</td>
+            <td>${t.symbol}</td>
+            <td><span class="tag ${t.side}">${t.side === "buy" ? "多" : "空"}</span></td>
+            <td class="num">${fmtVol(t.volume)}</td>
+            <td class="num">${fmtPrice(t.open_price)}</td>
+            <td class="num">${fmtPrice(t.close_price)}</td>
+            <td class="num muted">${fmtHold(t.hold_min)}</td>
+            <td class="num ${signCls(t.pnl)}">${fmtUsd(t.pnl)}</td>
+          </tr>`
+        )
+        .join("")
+    : `<tr><td class="empty" colspan="${cols.length}">暂无成交</td></tr>`;
+  $("#tradeTable").innerHTML = head + `<tbody>${body}</tbody>`;
+}
+
+async function load() {
+  try {
+    const res = await fetch("data/data.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const d = await res.json();
+    renderHeader(d);
+    renderCards(d);
+    renderCharts(d);
+    renderPositions(d);
+    renderTrades(d);
+  } catch (e) {
+    $("#genTime").textContent = "加载失败";
+    console.error(e);
+  }
+}
+
+load();
+setInterval(load, 60000);
