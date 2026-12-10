@@ -1,33 +1,33 @@
 {
- "generated_at": "2026-12-11 07:40:08",
+ "generated_at": "2026-12-11 07:50:08",
  "account": {
   "type": "demo",
   "broker": "Exness Technologies Ltd",
   "server": "Exness-MT5Trial5",
   "currency": "USD",
   "leverage": 1000,
-  "balance": 40808.79,
-  "equity": 40791.94
+  "balance": 40818.96,
+  "equity": 40818.54
  },
  "investor": null,
  "metrics": {
-  "return_pct": -18.75,
-  "floating_pct": -0.034,
-  "drawdown_pct": 0.04,
+  "return_pct": -18.7,
+  "floating_pct": -0.001,
+  "drawdown_pct": 0.0,
   "max_drawdown_pct": 101.57,
-  "win_rate": 62.86,
+  "win_rate": 62.88,
   "profit_factor": 0.57,
-  "trades": 6596,
+  "trades": 6611,
   "avg_hold_min": 1.2,
   "avg_win": 3.03,
-  "avg_loss": -8.97,
+  "avg_loss": -8.96,
   "largest_win": 512.56,
   "largest_loss": -2125.76,
   "max_consec_wins": 20,
   "max_consec_losses": 26,
   "streak": {
    "type": "win",
-   "count": 5
+   "count": 3
   }
  },
  "equity_curve": [
@@ -349,13 +349,13 @@
   },
   {
    "d": "2026-12-11 07:00",
-   "v": 81.25
+   "v": 81.3
   }
  ],
  "monthly": [
   {
    "m": "2026-12",
-   "pct": -18.72
+   "pct": -18.7
   }
  ],
  "positions": [
@@ -363,48 +363,180 @@
    "symbol": "XAUUSDm",
    "side": "sell",
    "volume": 0.01,
-   "open_price": 3671.851,
-   "current": 3679.015,
+   "open_price": 3667.202,
+   "current": 3667.618,
    "sl": null,
-   "tp": 3675.609,
-   "pnl": -7.17,
-   "open_time": "2026-12-11 07:33:10"
+   "tp": 3666.602,
+   "pnl": -0.42,
+   "open_time": "2026-12-11 07:48:24"
+  }
+ ],
+ "trades": [
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.01,
+   "open_time": "2026-12-11 07:48:16",
+   "open_price": 3668.746,
+   "close_time": "2026-12-11 07:48:18",
+   "close_price": 3668.146,
+   "pnl": 0.6,
+   "hold_min": 0.0
   },
   {
    "symbol": "XAUUSDm",
    "side": "sell",
    "volume": 0.01,
-   "open_price": 3674.243,
-   "current": 3679.015,
-   "sl": null,
-   "tp": 3675.609,
-   "pnl": -4.78,
-   "open_time": "2026-12-11 07:33:14"
+   "open_time": "2026-12-11 07:47:55",
+   "open_price": 3669.7110000000002,
+   "close_time": "2026-12-11 07:48:14",
+   "close_price": 3669.111,
+   "pnl": 0.6,
+   "hold_min": 0.3
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.01,
+   "open_time": "2026-12-11 07:47:13",
+   "open_price": 3672.3630000000003,
+   "close_time": "2026-12-11 07:47:53",
+   "close_price": 3670.299,
+   "pnl": 2.06,
+   "hold_min": 0.7
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.01,
+   "open_time": "2026-12-11 07:46:38",
+   "open_price": 3669.434,
+   "close_time": "2026-12-11 07:47:53",
+   "close_price": 3670.299,
+   "pnl": -0.87,
+   "hold_min": 1.2
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.01,
+   "open_time": "2026-12-11 07:46:35",
+   "open_price": 3670.976,
+   "close_time": "2026-12-11 07:46:37",
+   "close_price": 3670.376,
+   "pnl": 0.6,
+   "hold_min": 0.0
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.01,
+   "open_time": "2026-12-11 07:46:21",
+   "open_price": 3671.761,
+   "close_time": "2026-12-11 07:46:32",
+   "close_price": 3671.161,
+   "pnl": 0.6,
+   "hold_min": 0.2
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.01,
+   "open_time": "2026-12-11 07:45:55",
+   "open_price": 3671.786,
+   "close_time": "2026-12-11 07:46:04",
+   "close_price": 3671.186,
+   "pnl": 0.6,
+   "hold_min": 0.1
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.01,
+   "open_time": "2026-12-11 07:45:22",
+   "open_price": 3672.754,
+   "close_time": "2026-12-11 07:45:52",
+   "close_price": 3672.154,
+   "pnl": 0.6,
+   "hold_min": 0.5
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.01,
+   "open_time": "2026-12-11 07:45:06",
+   "open_price": 3674.561,
+   "close_time": "2026-12-11 07:45:22",
+   "close_price": 3672.957,
+   "pnl": 1.6,
+   "hold_min": 0.3
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.01,
+   "open_time": "2026-12-11 07:43:47",
+   "open_price": 3672.552,
+   "close_time": "2026-12-11 07:45:22",
+   "close_price": 3672.957,
+   "pnl": -0.41,
+   "hold_min": 1.6
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.01,
+   "open_time": "2026-12-11 07:42:43",
+   "open_price": 3674.52,
+   "close_time": "2026-12-11 07:43:43",
+   "close_price": 3673.92,
+   "pnl": 0.6,
+   "hold_min": 1.0
   },
   {
    "symbol": "XAUUSDm",
    "side": "sell",
    "volume": 0.02,
-   "open_price": 3676.12,
-   "current": 3679.015,
-   "sl": null,
-   "tp": 3675.609,
-   "pnl": -5.79,
-   "open_time": "2026-12-11 07:33:42"
-  },
-  {
-   "symbol": "XAUUSDm",
-   "side": "sell",
-   "volume": 0.02,
+   "open_time": "2026-12-11 07:36:03",
    "open_price": 3679.4610000000002,
-   "current": 3679.015,
-   "sl": null,
-   "tp": 3675.609,
-   "pnl": 0.89,
-   "open_time": "2026-12-11 07:36:03"
-  }
- ],
- "trades": [
+   "close_time": "2026-12-11 07:42:42",
+   "close_price": 3675.609,
+   "pnl": 7.7,
+   "hold_min": 6.7
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.02,
+   "open_time": "2026-12-11 07:33:42",
+   "open_price": 3676.12,
+   "close_time": "2026-12-11 07:42:42",
+   "close_price": 3675.609,
+   "pnl": 1.02,
+   "hold_min": 9.0
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.01,
+   "open_time": "2026-12-11 07:33:14",
+   "open_price": 3674.243,
+   "close_time": "2026-12-11 07:42:42",
+   "close_price": 3675.609,
+   "pnl": -1.37,
+   "hold_min": 9.5
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.01,
+   "open_time": "2026-12-11 07:33:10",
+   "open_price": 3671.851,
+   "close_time": "2026-12-11 07:42:42",
+   "close_price": 3675.609,
+   "pnl": -3.76,
+   "hold_min": 9.5
+  },
   {
    "symbol": "XAUUSDm",
    "side": "sell",
@@ -1339,171 +1471,6 @@
    "close_price": 3707.983,
    "pnl": 2.5,
    "hold_min": 3.7
-  },
-  {
-   "symbol": "XAUUSDm",
-   "side": "sell",
-   "volume": 0.02,
-   "open_time": "2026-12-11 03:06:54",
-   "open_price": 3707.462,
-   "close_time": "2026-12-11 03:11:23",
-   "close_price": 3707.983,
-   "pnl": -1.05,
-   "hold_min": 4.5
-  },
-  {
-   "symbol": "XAUUSDm",
-   "side": "sell",
-   "volume": 0.01,
-   "open_time": "2026-12-11 03:05:45",
-   "open_price": 3705.441,
-   "close_time": "2026-12-11 03:11:23",
-   "close_price": 3707.983,
-   "pnl": -2.54,
-   "hold_min": 5.6
-  },
-  {
-   "symbol": "XAUUSDm",
-   "side": "sell",
-   "volume": 0.01,
-   "open_time": "2026-12-11 03:05:06",
-   "open_price": 3703.178,
-   "close_time": "2026-12-11 03:11:23",
-   "close_price": 3707.983,
-   "pnl": -4.8,
-   "hold_min": 6.3
-  },
-  {
-   "symbol": "XAUUSDm",
-   "side": "sell",
-   "volume": 0.01,
-   "open_time": "2026-12-11 03:04:15",
-   "open_price": 3704.495,
-   "close_time": "2026-12-11 03:05:05",
-   "close_price": 3703.895,
-   "pnl": 0.6,
-   "hold_min": 0.8
-  },
-  {
-   "symbol": "XAUUSDm",
-   "side": "sell",
-   "volume": 0.01,
-   "open_time": "2026-12-11 03:02:55",
-   "open_price": 3706.306,
-   "close_time": "2026-12-11 03:04:13",
-   "close_price": 3705.706,
-   "pnl": 0.6,
-   "hold_min": 1.3
-  },
-  {
-   "symbol": "XAUUSDm",
-   "side": "sell",
-   "volume": 0.01,
-   "open_time": "2026-12-11 03:01:59",
-   "open_price": 3706.768,
-   "close_time": "2026-12-11 03:02:51",
-   "close_price": 3706.168,
-   "pnl": 0.6,
-   "hold_min": 0.9
-  },
-  {
-   "symbol": "XAUUSDm",
-   "side": "sell",
-   "volume": 0.01,
-   "open_time": "2026-12-11 03:01:55",
-   "open_price": 3708.117,
-   "close_time": "2026-12-11 03:01:57",
-   "close_price": 3707.517,
-   "pnl": 0.6,
-   "hold_min": 0.0
-  },
-  {
-   "symbol": "XAUUSDm",
-   "side": "sell",
-   "volume": 0.01,
-   "open_time": "2026-12-11 03:01:28",
-   "open_price": 3709.313,
-   "close_time": "2026-12-11 03:01:53",
-   "close_price": 3708.713,
-   "pnl": 0.6,
-   "hold_min": 0.4
-  },
-  {
-   "symbol": "XAUUSDm",
-   "side": "sell",
-   "volume": 0.01,
-   "open_time": "2026-12-11 03:00:41",
-   "open_price": 3711.863,
-   "close_time": "2026-12-11 03:01:23",
-   "close_price": 3711.263,
-   "pnl": 0.6,
-   "hold_min": 0.7
-  },
-  {
-   "symbol": "XAUUSDm",
-   "side": "sell",
-   "volume": 0.01,
-   "open_time": "2026-12-11 03:00:18",
-   "open_price": 3713.851,
-   "close_time": "2026-12-11 03:00:38",
-   "close_price": 3712.094,
-   "pnl": 1.76,
-   "hold_min": 0.3
-  },
-  {
-   "symbol": "XAUUSDm",
-   "side": "sell",
-   "volume": 0.01,
-   "open_time": "2026-12-11 03:00:03",
-   "open_price": 3711.536,
-   "close_time": "2026-12-11 03:00:38",
-   "close_price": 3712.094,
-   "pnl": -0.55,
-   "hold_min": 0.6
-  },
-  {
-   "symbol": "XAUUSDm",
-   "side": "sell",
-   "volume": 0.01,
-   "open_time": "2026-12-11 02:59:55",
-   "open_price": 3713.604,
-   "close_time": "2026-12-11 03:00:02",
-   "close_price": 3712.054,
-   "pnl": 1.55,
-   "hold_min": 0.1
-  },
-  {
-   "symbol": "XAUUSDm",
-   "side": "sell",
-   "volume": 0.01,
-   "open_time": "2026-12-11 02:59:45",
-   "open_price": 3714.73,
-   "close_time": "2026-12-11 02:59:53",
-   "close_price": 3714.13,
-   "pnl": 0.6,
-   "hold_min": 0.1
-  },
-  {
-   "symbol": "XAUUSDm",
-   "side": "sell",
-   "volume": 0.01,
-   "open_time": "2026-12-11 02:56:36",
-   "open_price": 3717.2380000000003,
-   "close_time": "2026-12-11 02:59:41",
-   "close_price": 3716.638,
-   "pnl": 0.6,
-   "hold_min": 3.1
-  },
-  {
-   "symbol": "XAUUSDm",
-   "side": "sell",
-   "volume": 0.01,
-   "open_time": "2026-12-11 02:55:04",
-   "open_price": 3718.119,
-   "close_time": "2026-12-11 02:56:21",
-   "close_price": 3717.519,
-   "pnl": 0.6,
-   "hold_min": 1.3
   }
  ]
 }
