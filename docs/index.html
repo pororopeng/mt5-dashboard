@@ -14,12 +14,15 @@
       <h1>XAUUSD · 交易数据</h1>
       <p class="meta">
         <span id="acctBadge" class="badge">—</span>
+        <span id="serverInfo">—</span>
+        <span class="dot">·</span>
         <span id="leverage">—</span>
       </p>
     </div>
     <div class="stamp">
-      <span class="label">数据更新</span>
-      <span id="genTime" class="mono">—</span>
+      <div class="statline"><span class="label">净值</span><span id="equity" class="mono strong">—</span></div>
+      <div class="statline"><span class="label">余额</span><span id="balance" class="mono">—</span></div>
+      <div class="statline"><span class="label">更新</span><span id="genTime" class="mono">—</span></div>
     </div>
   </header>
 
@@ -39,6 +42,18 @@
     </article>
   </section>
 
+  <section class="panel" id="investorPanel" hidden>
+    <div class="panel-head">
+      <h2>在 MT5 中查看</h2><span class="hint">观察者登录 · 只读，无法交易</span>
+    </div>
+    <div class="inv-grid">
+      <div class="inv-field"><span class="ik">服务器</span><span class="iv mono" id="invServer">—</span><button class="copy" data-copy="invServer" type="button">复制</button></div>
+      <div class="inv-field"><span class="ik">账号</span><span class="iv mono" id="invLogin">—</span><button class="copy" data-copy="invLogin" type="button">复制</button></div>
+      <div class="inv-field"><span class="ik">投资者密码</span><span class="iv mono" id="invPassword">—</span><button class="copy" data-copy="invPassword" type="button">复制</button></div>
+    </div>
+    <p class="inv-note">手机或电脑端 MT5 →「登录到交易账户」→ 输入以上服务器、账号与投资者密码。观察者只能查看余额、持仓与历史，不能下单；密码可随时在「账户管理」中更换。</p>
+  </section>
+
   <section class="panel">
     <div class="panel-head">
       <h2>当前持仓</h2><span id="posCount" class="hint"></span>
@@ -54,7 +69,7 @@
   </section>
 
   <footer class="foot">
-    数据来自本机 MT5 终端，只读读取成交流水；账户号与余额已隐藏。收益按累计入金折算，仅供参考，不构成投资建议。
+    数据来自本机 MT5 终端，只读读取成交流水；收益按累计入金折算。观察者密码仅对模拟账户开放，仅供参考，不构成投资建议。
   </footer>
 </div>
 <script src="vendor/chart.umd.js"></script>

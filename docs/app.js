@@ -7,6 +7,11 @@ const fmtUsd = (v) => {
   const s = Math.abs(v).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   return (v < 0 ? "-" : v > 0 ? "+" : "") + "$" + s;
 };
+const money = (v, cur) => {
+  if (v == null) return "—";
+  const s = Number(v).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return cur === "USD" ? "$" + s : s + " " + (cur || "");
+};
 const fmtPrice = (v) => (v == null ? "—" : Number(v).toFixed(3).replace(/0+$/, "").replace(/\.$/, ""));
 const fmtVol = (v) => (v == null ? "—" : Number(v).toFixed(2));
 const fmtHold = (m) => {
@@ -25,8 +30,24 @@ function renderHeader(d) {
   const badge = $("#acctBadge");
   badge.textContent = a.type === "real" ? "实盘" : "模拟验证";
   badge.className = "badge" + (a.type === "real" ? " real" : "");
+  $("#serverInfo").textContent = [a.server, a.broker].filter(Boolean).join(" · ") || "—";
   $("#leverage").textContent = `${a.currency || ""} · 杠杆 1:${a.leverage || "—"}`;
+  $("#equity").textContent = money(a.equity, a.currency);
+  $("#balance").textContent = money(a.balance, a.currency);
   $("#genTime").textContent = d.generated_at || "—";
+}
+
+function renderInvestor(d) {
+  const inv = d.investor;
+  const panel = $("#investorPanel");
+  if (!inv || !inv.password) {
+    panel.hidden = true;
+    return;
+  }
+  panel.hidden = false;
+  $("#invServer").textContent = inv.server || "—";
+  $("#invLogin").textContent = inv.login || "—";
+  $("#invPassword").textContent = inv.password;
 }
 
 function renderCards(d) {
@@ -177,6 +198,7 @@ async function load() {
     if (!res.ok) throw new Error("HTTP " + res.status);
     const d = await res.json();
     renderHeader(d);
+    renderInvestor(d);
     renderCards(d);
     renderCharts(d);
     renderPositions(d);
@@ -189,3 +211,17 @@ async function load() {
 
 load();
 setInterval(load, 60000);
+
+document.addEventListener("click", async (e) => {
+  const btn = e.target.closest(".copy");
+  if (!btn) return;
+  const el = document.getElementById(btn.dataset.copy);
+  if (!el) return;
+  try {
+    await navigator.clipboard.writeText(el.textContent.trim());
+    btn.textContent = "已复制";
+    setTimeout(() => (btn.textContent = "复制"), 1500);
+  } catch {
+    btn.textContent = "请手动选择";
+  }
+});

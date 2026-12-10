@@ -31,7 +31,8 @@ def iso(ts):
 
 
 
-def build(acc, deals, positions, now):
+def build(acc, deals, positions, now, cfg=None):
+    cfg = cfg or {}
     deals = sorted(deals, key=lambda d: d.time)
     deposits = 0.0
     balance = 0.0
@@ -178,9 +179,18 @@ def build(acc, deals, positions, now):
         "generated_at": now.strftime("%Y-%m-%d %H:%M:%S"),
         "account": {
             "type": "real" if acc.trade_mode == mt5.ACCOUNT_TRADE_MODE_REAL else "demo",
+            "broker": acc.company,
+            "server": acc.server,
             "currency": acc.currency,
             "leverage": acc.leverage,
+            "balance": round(acc.balance, 2),
+            "equity": round(equity_now, 2),
         },
+        "investor": (
+            {"server": acc.server, "login": str(acc.login), "password": cfg.get("investor_password")}
+            if cfg.get("investor_password")
+            else None
+        ),
         "metrics": {
             "return_pct": round((equity_now / deposits - 1.0) * 100.0, 2) if deposits > 0 else None,
             "floating_pct": round(floating / deposits * 100.0, 3) if deposits > 0 else None,
@@ -206,10 +216,11 @@ def build(acc, deals, positions, now):
 
 
 def main():
-    terminal_path = None
+    cfg = {}
     if os.path.exists(LOCAL_CONFIG):
         with open(LOCAL_CONFIG, encoding="utf-8") as f:
-            terminal_path = json.load(f).get("terminal_path")
+            cfg = json.load(f)
+    terminal_path = cfg.get("terminal_path")
     if terminal_path:
         ok = mt5.initialize(path=terminal_path)
     else:
@@ -223,7 +234,7 @@ def main():
         now = datetime.now()
         deals = mt5.history_deals_get(now - timedelta(days=HISTORY_DAYS), now + timedelta(days=1)) or ()
         positions = mt5.positions_get() or ()
-        data = build(acc, deals, positions, now)
+        data = build(acc, deals, positions, now, cfg)
 
         os.makedirs(os.path.dirname(DATA_OUT), exist_ok=True)
         with open(DATA_OUT, "w", encoding="utf-8") as f:
