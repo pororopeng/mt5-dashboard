@@ -3,48 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>XAUUSD · 交易数据看板</title>
-<meta name="description" content="只读交易数据看板：净值曲线、持仓与成交统计">
+<title>XAU/USD · LIVE TRADING TERMINAL</title>
+<meta name="description" content="XAUUSD 只读交易终端：净值曲线、回撤、持仓与成交统计">
+<meta name="theme-color" content="#07080a">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="bg" aria-hidden="true"></div>
+
 <div class="page">
-  <header class="top">
-    <div>
-      <h1>XAUUSD · 交易数据</h1>
-      <p class="meta">
-        <span id="acctBadge" class="badge">—</span>
-        <span id="serverInfo">—</span>
-        <span class="dot">·</span>
-        <span id="leverage">—</span>
-      </p>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo"><span>XAU</span></div>
+      <div class="brand-text">
+        <h1>XAU/USD <span class="thin">交易终端</span></h1>
+        <p class="meta">
+          <span id="acctBadge" class="badge">—</span>
+          <span id="serverInfo">—</span>
+          <span class="sep">/</span>
+          <span id="leverage">—</span>
+        </p>
+      </div>
     </div>
     <div class="stamp">
-      <div class="statline"><span class="label">净值</span><span id="equity" class="mono strong">—</span></div>
-      <div class="statline"><span class="label">余额</span><span id="balance" class="mono">—</span></div>
-      <div class="statline"><span class="label">更新</span><span id="genTime" class="mono">—</span></div>
+      <div class="stamp-main">
+        <span class="k">EQUITY · 净值</span>
+        <span id="equity" class="mono hero-num">—</span>
+      </div>
+      <div class="stamp-sub">
+        <div><span class="k">余额</span><span id="balance" class="mono">—</span></div>
+        <div><span class="k">更新</span><span id="genTime" class="mono">—</span></div>
+        <div class="live"><i></i>AUTO</div>
+      </div>
     </div>
   </header>
 
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
   <section id="cards" class="cards"></section>
 
-  <section class="grid">
-    <article class="panel span2">
+  <section class="hero">
+    <article class="panel panel-chart">
       <div class="panel-head">
-        <h2>净值曲线</h2>
-        <span class="hint"><i class="lg lg-line"></i>净值 <i class="lg lg-dash"></i>入金线（净值 / 累计入金，%）</span>
+        <h2><i class="sq"></i>净值曲线 <span class="en">EQUITY CURVE</span></h2>
+        <span class="hint"><i class="lg"></i>净值 <i class="lg dash"></i>入金基准 100%</span>
       </div>
-      <div class="chart-wrap tall"><canvas id="equityChart"></canvas></div>
+      <div class="chart-wrap xl"><canvas id="equityChart"></canvas></div>
     </article>
-    <article class="panel">
-      <div class="panel-head"><h2>月度收益</h2><span class="hint">占入金 %</span></div>
-      <div class="chart-wrap tall"><canvas id="monthlyChart"></canvas></div>
+    <article class="panel panel-month">
+      <div class="panel-head">
+        <h2><i class="sq"></i>月度收益 <span class="en">MONTHLY</span></h2>
+        <span class="hint">占入金 %</span>
+      </div>
+      <div class="chart-wrap xl"><canvas id="monthlyChart"></canvas></div>
     </article>
   </section>
 
   <section class="panel" id="investorPanel" hidden>
     <div class="panel-head">
-      <h2>在 MT5 中查看</h2><span class="hint">观察者登录 · 只读，无法交易</span>
+      <h2><i class="sq"></i>在 MT5 中查看 <span class="en">INVESTOR ACCESS</span></h2>
+      <span class="hint">只读，无法交易</span>
     </div>
     <div class="inv-grid">
       <div class="inv-field"><span class="ik">服务器</span><span class="iv mono" id="invServer">—</span><button class="copy" data-copy="invServer" type="button">复制</button></div>
@@ -56,22 +76,25 @@
 
   <section class="panel">
     <div class="panel-head">
-      <h2>当前持仓</h2><span id="posCount" class="hint"></span>
+      <h2><i class="sq"></i>当前持仓 <span class="en">OPEN POSITIONS</span></h2>
+      <span id="posCount" class="count"></span>
     </div>
     <div class="table-wrap"><table id="posTable"></table></div>
   </section>
 
   <section class="panel">
     <div class="panel-head">
-      <h2>最近成交</h2><span class="hint">最近 100 笔平仓</span>
+      <h2><i class="sq"></i>最近成交 <span class="en">RECENT TRADES</span></h2>
+      <span class="hint">最近 100 笔平仓</span>
     </div>
     <div class="table-wrap"><table id="tradeTable"></table></div>
   </section>
 
   <footer class="foot">
-    数据来自本机 MT5 终端，只读读取成交流水；收益按累计入金折算。观察者密码仅对模拟账户开放，仅供参考，不构成投资建议。
+    <p>数据由本机 MT5 终端只读读取成交流水，每 5 分钟自动发布；收益按累计入金折算。观察者密码仅对模拟账户开放，仅供参考，不构成投资建议。杠杆交易风险极高，请勿盲目跟随。</p>
   </footer>
 </div>
+
 <script src="vendor/chart.umd.js"></script>
 <script src="app.js"></script>
 </body>

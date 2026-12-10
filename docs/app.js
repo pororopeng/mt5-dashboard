@@ -22,28 +22,66 @@ const fmtHold = (m) => {
 };
 const shortTime = (s) => (s ? s.slice(5, 16) : "—");
 const signCls = (v) => (v > 0 ? "pos" : v < 0 ? "neg" : "");
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const charts = {};
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lastKey = null;
+let prev = {};
+
+function animateNumber(el, from, to, fmt) {
+  if (to == null || !isFinite(to)) { el.textContent = fmt ? fmt(to) : "—"; return; }
+  if (reduceMotion || from == null || from === to) { el.textContent = fmt(to); return; }
+  const t0 = performance.now();
+  const dur = 700;
+  const step = (t) => {
+    const k = Math.min(1, (t - t0) / dur);
+    const e = 1 - Math.pow(1 - k, 3);
+    el.textContent = fmt(from + (to - from) * e);
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
 
 function renderHeader(d) {
   const a = d.account || {};
   const badge = $("#acctBadge");
-  badge.textContent = a.type === "real" ? "实盘" : "模拟验证";
+  badge.textContent = a.type === "real" ? "LIVE 实盘" : "DEMO 模拟验证";
   badge.className = "badge" + (a.type === "real" ? " real" : "");
   $("#serverInfo").textContent = [a.server, a.broker].filter(Boolean).join(" · ") || "—";
   $("#leverage").textContent = `${a.currency || ""} · 杠杆 1:${a.leverage || "—"}`;
-  $("#equity").textContent = money(a.equity, a.currency);
-  $("#balance").textContent = money(a.balance, a.currency);
   $("#genTime").textContent = d.generated_at || "—";
+
+  const fmtCu = (v) => money(v, a.currency);
+  animateNumber($("#equity"), prev.equity ?? a.equity * 0.97, a.equity, fmtCu);
+  animateNumber($("#balance"), prev.balance ?? a.balance * 0.97, a.balance, fmtCu);
+  prev = { ...prev, equity: a.equity, balance: a.balance };
+}
+
+function renderTicker(d) {
+  const m = d.metrics || {};
+  const pos = (d.positions || []).length;
+  const items = [
+    ["累计收益", fmtPct(m.return_pct), signCls(m.return_pct)],
+    ["最大回撤", m.max_drawdown_pct == null ? "—" : m.max_drawdown_pct.toFixed(2) + "%", "neg"],
+    ["胜率", m.win_rate == null ? "—" : m.win_rate.toFixed(2) + "%", ""],
+    ["盈亏比", m.profit_factor == null ? "—" : m.profit_factor.toFixed(2), m.profit_factor != null && m.profit_factor < 1 ? "neg" : "pos"],
+    ["平均持仓", fmtHold(m.avg_hold_min), ""],
+    ["最大连亏", `${m.max_consec_losses ?? "—"} 笔`, "neg"],
+    ["成交", `${fmtInt(m.trades || 0)} 笔`, ""],
+    ["持仓", `${pos} 个`, "gold"],
+  ];
+  const html = items
+    .map(([k, v, cls]) => `<span class="tk"><span class="tk-k">${esc(k)}</span><span class="tk-v ${cls}">${esc(v)}</span></span>`)
+    .join("");
+  const half = `<div class="tk-half">${html}</div>`;
+  $("#tickerTrack").innerHTML = half + half;
 }
 
 function renderInvestor(d) {
   const inv = d.investor;
   const panel = $("#investorPanel");
-  if (!inv || !inv.password) {
-    panel.hidden = true;
-    return;
-  }
+  if (!inv || !inv.password) { panel.hidden = true; return; }
   panel.hidden = false;
   $("#invServer").textContent = inv.server || "—";
   $("#invLogin").textContent = inv.login || "—";
@@ -62,12 +100,27 @@ function renderCards(d) {
     ["平均持仓", fmtHold(m.avg_hold_min), `最大单笔 ${fmtUsd(m.largest_loss)}`, ""],
   ];
   $("#cards").innerHTML = cards
-    .map(([k, v, s, cls]) => `<div class="card"><span class="k">${k}</span><span class="v ${cls}">${v}</span><span class="s">${s}</span></div>`)
+    .map(([k, v, s, cls]) => `<div class="card"><span class="k">${esc(k)}</span><span class="v ${cls}">${esc(v)}</span><span class="s">${esc(s)}</span></div>`)
     .join("");
 }
 
-const GRID = "rgba(148,163,184,.08)";
-const TICK = "#8b94a7";
+const GRID = "rgba(217,185,106,.06)";
+const TICK = "#6f6a5f";
+
+const glowPlugin = {
+  id: "goldGlow",
+  beforeDatasetDraw(chart, args) {
+    if (chart.config.type !== "line" || args.index !== 0) return;
+    const { ctx } = chart;
+    ctx.save();
+    ctx.shadowColor = "rgba(242,212,136,.38)";
+    ctx.shadowBlur = 16;
+  },
+  afterDatasetDraw(chart, args) {
+    if (chart.config.type !== "line" || args.index !== 0) return;
+    chart.ctx.restore();
+  },
+};
 
 function shortTick(s) {
   if (typeof s !== "string") return s;
@@ -80,24 +133,25 @@ function baseScale(unit) {
     x: {
       grid: { display: false },
       border: { display: false },
-      ticks: { color: TICK, font: { size: 10 }, maxTicksLimit: 7, maxRotation: 0, autoSkip: true, callback(v) { return shortTick(this.getLabelForValue(v)); } },
+      ticks: { color: TICK, font: { size: 9.5, family: "ui-monospace, Consolas, monospace" }, maxTicksLimit: 7, maxRotation: 0, autoSkip: true, callback(v) { return shortTick(this.getLabelForValue(v)); } },
     },
     y: {
       grid: { color: GRID },
       border: { display: false },
-      ticks: { color: TICK, font: { size: 10 }, callback: (v) => v + unit },
+      ticks: { color: TICK, font: { size: 9.5, family: "ui-monospace, Consolas, monospace" }, callback: (v) => v + unit },
     },
   };
 }
 
 function tooltip(unit) {
   return {
-    backgroundColor: "rgba(15,20,32,.95)",
-    borderColor: "#2a3550",
+    backgroundColor: "rgba(13,15,19,.96)",
+    borderColor: "rgba(217,185,106,.35)",
     borderWidth: 1,
-    titleColor: "#e6eaf2",
-    bodyColor: "#c7cedb",
+    titleColor: "#ece9e2",
+    bodyColor: "#cbc6ba",
     padding: 10,
+    cornerRadius: 3,
     displayColors: false,
     callbacks: { label: (c) => `${c.dataset.label}：${Number(c.parsed.y).toFixed(2)}${unit}` },
   };
@@ -110,24 +164,27 @@ function renderCharts(d) {
 
   if (charts.equity) charts.equity.destroy();
   const eq = $("#equityChart").getContext("2d");
-  const grad = eq.createLinearGradient(0, 0, 0, 300);
-  grad.addColorStop(0, "rgba(226,177,60,.26)");
-  grad.addColorStop(1, "rgba(226,177,60,0)");
+  const grad = eq.createLinearGradient(0, 0, 0, 340);
+  grad.addColorStop(0, "rgba(217,185,106,.22)");
+  grad.addColorStop(0.55, "rgba(217,185,106,.06)");
+  grad.addColorStop(1, "rgba(217,185,106,0)");
   charts.equity = new Chart(eq, {
     type: "line",
     data: {
       labels,
       datasets: [
-        { label: "净值", data: values, borderColor: "#e2b13c", backgroundColor: grad, fill: true, tension: 0.25, pointRadius: 0, borderWidth: 2 },
-        { label: "入金线", data: labels.map(() => 100), borderColor: "rgba(148,163,184,.35)", borderDash: [4, 4], borderWidth: 1, pointRadius: 0, fill: false },
+        { label: "净值", data: values, borderColor: "#e8c47a", backgroundColor: grad, fill: true, tension: 0.25, pointRadius: 0, pointHitRadius: 8, borderWidth: 2 },
+        { label: "入金线", data: labels.map(() => 100), borderColor: "rgba(146,141,128,.38)", borderDash: [4, 4], borderWidth: 1, pointRadius: 0, fill: false },
       ],
     },
     options: {
-      responsive: true, maintainAspectRatio: false, animation: false,
+      responsive: true, maintainAspectRatio: false,
+      animation: reduceMotion ? false : { duration: 900, easing: "easeOutQuart" },
       interaction: { mode: "index", intersect: false },
-      plugins: { legend: { display: false }, tooltip: tooltip("%") },
+      plugins: { legend: { display: false }, tooltip: tooltip("%"), goldGlow: true },
       scales: baseScale("%"),
     },
+    plugins: [glowPlugin],
   });
 
   const monthly = d.monthly || [];
@@ -136,10 +193,18 @@ function renderCharts(d) {
     type: "bar",
     data: {
       labels: monthly.map((x) => x.m),
-      datasets: [{ label: "月度收益", data: monthly.map((x) => x.pct), backgroundColor: monthly.map((x) => (x.pct >= 0 ? "rgba(74,222,128,.7)" : "rgba(248,113,113,.7)")), borderRadius: 4, maxBarThickness: 46 }],
+      datasets: [{
+        label: "月度收益",
+        data: monthly.map((x) => x.pct),
+        backgroundColor: monthly.map((x) => (x.pct >= 0 ? "rgba(217,185,106,.75)" : "rgba(240,112,112,.72)")),
+        hoverBackgroundColor: monthly.map((x) => (x.pct >= 0 ? "rgba(242,212,136,.95)" : "rgba(255,130,130,.9)")),
+        borderRadius: 2,
+        maxBarThickness: 44,
+      }],
     },
     options: {
-      responsive: true, maintainAspectRatio: false, animation: false,
+      responsive: true, maintainAspectRatio: false,
+      animation: reduceMotion ? false : { duration: 800, easing: "easeOutQuart" },
       plugins: { legend: { display: false }, tooltip: tooltip("%") },
       scales: baseScale("%"),
     },
@@ -156,7 +221,7 @@ function renderPositions(d) {
         .map(
           (p) => `<tr>
             <td class="mono muted">${shortTime(p.open_time)}</td>
-            <td>${p.symbol}</td>
+            <td>${esc(p.symbol)}</td>
             <td><span class="tag ${p.side}">${p.side === "buy" ? "多" : "空"}</span></td>
             <td class="num">${fmtVol(p.volume)}</td>
             <td class="num">${fmtPrice(p.open_price)}</td>
@@ -178,7 +243,7 @@ function renderTrades(d) {
         .map(
           (t) => `<tr>
             <td class="mono muted">${shortTime(t.close_time)}</td>
-            <td>${t.symbol}</td>
+            <td>${esc(t.symbol)}</td>
             <td><span class="tag ${t.side}">${t.side === "buy" ? "多" : "空"}</span></td>
             <td class="num">${fmtVol(t.volume)}</td>
             <td class="num">${fmtPrice(t.open_price)}</td>
@@ -197,7 +262,11 @@ async function load() {
     const res = await fetch("data/data.json?t=" + Date.now(), { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const d = await res.json();
+    const key = JSON.stringify(d);
+    if (key === lastKey) return;
+    lastKey = key;
     renderHeader(d);
+    renderTicker(d);
     renderInvestor(d);
     renderCards(d);
     renderCharts(d);
