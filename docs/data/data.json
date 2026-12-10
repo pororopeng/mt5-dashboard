@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10 14:42:56",
+ "generated_at": "2026-12-10 14:55:07",
  "account": {
   "type": "demo",
   "broker": "Exness Technologies Ltd",
@@ -7,13 +7,13 @@
   "currency": "USD",
   "leverage": 1000,
   "balance": 40017.39,
-  "equity": 40017.39
+  "equity": 39986.62
  },
  "investor": null,
  "metrics": {
-  "return_pct": -20.29,
-  "floating_pct": 0.0,
-  "drawdown_pct": 0.03,
+  "return_pct": -20.35,
+  "floating_pct": -0.061,
+  "drawdown_pct": 0.11,
   "max_drawdown_pct": 101.57,
   "win_rate": 61.78,
   "profit_factor": 0.52,
@@ -285,7 +285,7 @@
   },
   {
    "d": "2026-12-10 14:00",
-   "v": 79.71
+   "v": 79.65
   }
  ],
  "monthly": [
@@ -294,7 +294,63 @@
    "pct": -20.29
   }
  ],
- "positions": [],
+ "positions": [
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.01,
+   "open_price": 3775.714,
+   "current": 3784.361,
+   "sl": null,
+   "tp": 3778.816,
+   "pnl": -8.65,
+   "open_time": "2026-12-10 14:42:59"
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.01,
+   "open_price": 3777.734,
+   "current": 3784.361,
+   "sl": null,
+   "tp": 3778.816,
+   "pnl": -6.63,
+   "open_time": "2026-12-10 14:44:32"
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.02,
+   "open_price": 3779.726,
+   "current": 3784.361,
+   "sl": null,
+   "tp": 3778.816,
+   "pnl": -9.27,
+   "open_time": "2026-12-10 14:46:54"
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.02,
+   "open_price": 3781.797,
+   "current": 3784.361,
+   "sl": null,
+   "tp": 3780.343,
+   "pnl": -5.13,
+   "open_time": "2026-12-10 14:47:33"
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.03,
+   "open_price": 3783.998,
+   "current": 3784.361,
+   "sl": null,
+   "tp": 3780.343,
+   "pnl": -1.09,
+   "open_time": "2026-12-10 14:54:59"
+  }
+ ],
  "trades": [
   {
    "symbol": "XAUUSDm",
