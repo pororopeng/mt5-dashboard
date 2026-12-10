@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11 00:10:08",
+ "generated_at": "2026-12-11 00:20:08",
  "account": {
   "type": "demo",
   "broker": "Exness Technologies Ltd",
@@ -7,13 +7,13 @@
   "currency": "USD",
   "leverage": 1000,
   "balance": 40613.28,
-  "equity": 40502.17
+  "equity": 40575.77
  },
  "investor": null,
  "metrics": {
-  "return_pct": -19.33,
-  "floating_pct": -0.221,
-  "drawdown_pct": 0.27,
+  "return_pct": -19.18,
+  "floating_pct": -0.075,
+  "drawdown_pct": 0.09,
   "max_drawdown_pct": 101.57,
   "win_rate": 62.5,
   "profit_factor": 0.56,
@@ -325,7 +325,7 @@
   },
   {
    "d": "2026-12-11 00:00",
-   "v": 80.67
+   "v": 80.82
   }
  ],
  "monthly": [
@@ -340,10 +340,10 @@
    "side": "sell",
    "volume": 0.01,
    "open_price": 3735.629,
-   "current": 3751.597,
+   "current": 3750.168,
    "sl": null,
-   "tp": 3744.824,
-   "pnl": -15.97,
+   "tp": 3748.087,
+   "pnl": -14.54,
    "open_time": "2026-12-11 00:00:14"
   },
   {
@@ -351,10 +351,10 @@
    "side": "sell",
    "volume": 0.01,
    "open_price": 3738.515,
-   "current": 3751.597,
+   "current": 3750.168,
    "sl": null,
-   "tp": 3744.824,
-   "pnl": -13.08,
+   "tp": 3748.087,
+   "pnl": -11.65,
    "open_time": "2026-12-11 00:00:24"
   },
   {
@@ -362,10 +362,10 @@
    "side": "sell",
    "volume": 0.02,
    "open_price": 3740.608,
-   "current": 3751.597,
+   "current": 3750.168,
    "sl": null,
-   "tp": 3744.824,
-   "pnl": -21.97,
+   "tp": 3748.087,
+   "pnl": -19.12,
    "open_time": "2026-12-11 00:01:41"
   },
   {
@@ -373,10 +373,10 @@
    "side": "sell",
    "volume": 0.02,
    "open_price": 3743.319,
-   "current": 3751.597,
+   "current": 3750.168,
    "sl": null,
-   "tp": 3744.824,
-   "pnl": -16.55,
+   "tp": 3748.087,
+   "pnl": -13.7,
    "open_time": "2026-12-11 00:02:54"
   },
   {
@@ -384,10 +384,10 @@
    "side": "sell",
    "volume": 0.03,
    "open_price": 3745.6130000000003,
-   "current": 3751.597,
+   "current": 3750.168,
    "sl": null,
-   "tp": 3744.824,
-   "pnl": -17.95,
+   "tp": 3748.087,
+   "pnl": -13.66,
    "open_time": "2026-12-11 00:03:05"
   },
   {
@@ -395,10 +395,10 @@
    "side": "sell",
    "volume": 0.04,
    "open_price": 3747.702,
-   "current": 3751.597,
+   "current": 3750.168,
    "sl": null,
-   "tp": 3744.824,
-   "pnl": -15.58,
+   "tp": 3748.087,
+   "pnl": -9.86,
    "open_time": "2026-12-11 00:06:07"
   },
   {
@@ -406,11 +406,33 @@
    "side": "sell",
    "volume": 0.05,
    "open_price": 3749.596,
-   "current": 3751.597,
+   "current": 3750.168,
    "sl": null,
-   "tp": 3744.824,
-   "pnl": -10.01,
+   "tp": 3748.087,
+   "pnl": -2.86,
    "open_time": "2026-12-11 00:07:07"
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.06,
+   "open_price": 3751.651,
+   "current": 3750.168,
+   "sl": null,
+   "tp": 3748.087,
+   "pnl": 8.9,
+   "open_time": "2026-12-11 00:10:23"
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.08,
+   "open_price": 3753.807,
+   "current": 3750.168,
+   "sl": null,
+   "tp": 3748.087,
+   "pnl": 29.12,
+   "open_time": "2026-12-11 00:10:34"
   }
  ],
  "trades": [
