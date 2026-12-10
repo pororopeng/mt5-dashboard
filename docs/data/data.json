@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11 00:00:08",
+ "generated_at": "2026-12-11 00:10:08",
  "account": {
   "type": "demo",
   "broker": "Exness Technologies Ltd",
@@ -7,13 +7,13 @@
   "currency": "USD",
   "leverage": 1000,
   "balance": 40613.28,
-  "equity": 40613.28
+  "equity": 40502.17
  },
  "investor": null,
  "metrics": {
-  "return_pct": -19.1,
-  "floating_pct": 0.0,
-  "drawdown_pct": -0.0,
+  "return_pct": -19.33,
+  "floating_pct": -0.221,
+  "drawdown_pct": 0.27,
   "max_drawdown_pct": 101.57,
   "win_rate": 62.5,
   "profit_factor": 0.56,
@@ -325,7 +325,7 @@
   },
   {
    "d": "2026-12-11 00:00",
-   "v": 80.9
+   "v": 80.67
   }
  ],
  "monthly": [
@@ -334,7 +334,85 @@
    "pct": -19.1
   }
  ],
- "positions": [],
+ "positions": [
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.01,
+   "open_price": 3735.629,
+   "current": 3751.597,
+   "sl": null,
+   "tp": 3744.824,
+   "pnl": -15.97,
+   "open_time": "2026-12-11 00:00:14"
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.01,
+   "open_price": 3738.515,
+   "current": 3751.597,
+   "sl": null,
+   "tp": 3744.824,
+   "pnl": -13.08,
+   "open_time": "2026-12-11 00:00:24"
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.02,
+   "open_price": 3740.608,
+   "current": 3751.597,
+   "sl": null,
+   "tp": 3744.824,
+   "pnl": -21.97,
+   "open_time": "2026-12-11 00:01:41"
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.02,
+   "open_price": 3743.319,
+   "current": 3751.597,
+   "sl": null,
+   "tp": 3744.824,
+   "pnl": -16.55,
+   "open_time": "2026-12-11 00:02:54"
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.03,
+   "open_price": 3745.6130000000003,
+   "current": 3751.597,
+   "sl": null,
+   "tp": 3744.824,
+   "pnl": -17.95,
+   "open_time": "2026-12-11 00:03:05"
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.04,
+   "open_price": 3747.702,
+   "current": 3751.597,
+   "sl": null,
+   "tp": 3744.824,
+   "pnl": -15.58,
+   "open_time": "2026-12-11 00:06:07"
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.05,
+   "open_price": 3749.596,
+   "current": 3751.597,
+   "sl": null,
+   "tp": 3744.824,
+   "pnl": -10.01,
+   "open_time": "2026-12-11 00:07:07"
+  }
+ ],
  "trades": [
   {
    "symbol": "XAUUSDm",
