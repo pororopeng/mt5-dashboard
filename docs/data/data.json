@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11 05:00:07",
+ "generated_at": "2026-12-11 05:10:07",
  "account": {
   "type": "demo",
   "broker": "Exness Technologies Ltd",
@@ -7,7 +7,7 @@
   "currency": "USD",
   "leverage": 1000,
   "balance": 40795.41,
-  "equity": 40793.6
+  "equity": 40793.49
  },
  "investor": null,
  "metrics": {
@@ -360,11 +360,22 @@
    "side": "sell",
    "volume": 0.01,
    "open_price": 3692.889,
-   "current": 3694.7,
+   "current": 3694.759,
    "sl": null,
-   "tp": 3692.289,
-   "pnl": -1.81,
+   "tp": 3693.201,
+   "pnl": -1.87,
    "open_time": "2026-12-11 04:56:12"
+  },
+  {
+   "symbol": "XAUUSDm",
+   "side": "sell",
+   "volume": 0.01,
+   "open_price": 3694.713,
+   "current": 3694.759,
+   "sl": null,
+   "tp": 3693.201,
+   "pnl": -0.05,
+   "open_time": "2026-12-11 05:02:12"
   }
  ],
  "trades": [
