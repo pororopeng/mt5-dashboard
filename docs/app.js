@@ -50,6 +50,7 @@ const TICK = "#8b94a7";
 
 function shortTick(s) {
   if (typeof s !== "string") return s;
+  if (/^\d{4}-\d{2}$/.test(s)) return s;
   return s.length > 10 ? s.slice(5, 10) + " " + s.slice(11, 16) : s.slice(5);
 }
 
