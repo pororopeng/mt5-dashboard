@@ -113,7 +113,7 @@ const glowPlugin = {
     if (chart.config.type !== "line" || args.index !== 0) return;
     const { ctx } = chart;
     ctx.save();
-    ctx.shadowColor = "rgba(242,212,136,.38)";
+    ctx.shadowColor = "rgba(52,211,153,.38)";
     ctx.shadowBlur = 16;
   },
   afterDatasetDraw(chart, args) {
@@ -129,11 +129,12 @@ function shortTick(s) {
 }
 
 function baseScale(unit) {
+  const narrow = window.innerWidth < 760;
   return {
     x: {
       grid: { display: false },
       border: { display: false },
-      ticks: { color: TICK, font: { size: 9.5, family: "ui-monospace, Consolas, monospace" }, maxTicksLimit: 7, maxRotation: 0, autoSkip: true, callback(v) { return shortTick(this.getLabelForValue(v)); } },
+      ticks: { color: TICK, font: { size: 9.5, family: "ui-monospace, Consolas, monospace" }, maxTicksLimit: narrow ? 3 : 7, maxRotation: 0, autoSkip: true, autoSkipPadding: 16, callback(v) { return shortTick(this.getLabelForValue(v)); } },
     },
     y: {
       grid: { color: GRID },
@@ -165,15 +166,15 @@ function renderCharts(d) {
   if (charts.equity) charts.equity.destroy();
   const eq = $("#equityChart").getContext("2d");
   const grad = eq.createLinearGradient(0, 0, 0, 340);
-  grad.addColorStop(0, "rgba(217,185,106,.22)");
-  grad.addColorStop(0.55, "rgba(217,185,106,.06)");
-  grad.addColorStop(1, "rgba(217,185,106,0)");
+  grad.addColorStop(0, "rgba(52,211,153,.28)");
+  grad.addColorStop(0.55, "rgba(52,211,153,.07)");
+  grad.addColorStop(1, "rgba(52,211,153,0)");
   charts.equity = new Chart(eq, {
     type: "line",
     data: {
       labels,
       datasets: [
-        { label: "净值", data: values, borderColor: "#e8c47a", backgroundColor: grad, fill: true, tension: 0.25, pointRadius: 0, pointHitRadius: 8, borderWidth: 2 },
+        { label: "净值", data: values, borderColor: "#34d399", backgroundColor: grad, fill: true, tension: 0.25, pointRadius: 0, pointHoverRadius: 4, pointHoverBackgroundColor: "#fbbf24", pointHoverBorderColor: "#fbbf24", pointHitRadius: 8, borderWidth: 2 },
         { label: "入金线", data: labels.map(() => 100), borderColor: "rgba(146,141,128,.38)", borderDash: [4, 4], borderWidth: 1, pointRadius: 0, fill: false },
       ],
     },
@@ -196,8 +197,8 @@ function renderCharts(d) {
       datasets: [{
         label: "月度收益",
         data: monthly.map((x) => x.pct),
-        backgroundColor: monthly.map((x) => (x.pct >= 0 ? "rgba(217,185,106,.75)" : "rgba(240,112,112,.72)")),
-        hoverBackgroundColor: monthly.map((x) => (x.pct >= 0 ? "rgba(242,212,136,.95)" : "rgba(255,130,130,.9)")),
+        backgroundColor: monthly.map((x) => (x.pct >= 0 ? "rgba(52,211,153,.75)" : "rgba(248,113,113,.72)")),
+        hoverBackgroundColor: monthly.map((x) => (x.pct >= 0 ? "rgba(110,231,183,.95)" : "rgba(255,138,138,.9)")),
         borderRadius: 2,
         maxBarThickness: 44,
       }],
@@ -207,6 +208,104 @@ function renderCharts(d) {
       animation: reduceMotion ? false : { duration: 800, easing: "easeOutQuart" },
       plugins: { legend: { display: false }, tooltip: tooltip("%") },
       scales: baseScale("%"),
+    },
+  });
+}
+
+function renderDaily(d) {
+  const rows = d.daily || [];
+  const labels = rows.map((r) => r.d);
+  const pnl = rows.map((r) => r.pnl);
+  const lots = rows.map((r) => r.lots);
+  const counts = rows.map((r) => r.n);
+
+  if (charts.dailyPnl) charts.dailyPnl.destroy();
+  charts.dailyPnl = new Chart($("#dailyPnlChart"), {
+    type: "bar",
+    data: {
+      labels,
+      datasets: [{
+        label: "净盈亏",
+        data: pnl,
+        backgroundColor: pnl.map((v) => (v >= 0 ? "rgba(52,211,153,.75)" : "rgba(248,113,113,.72)")),
+        hoverBackgroundColor: pnl.map((v) => (v >= 0 ? "rgba(110,231,183,.95)" : "rgba(255,138,138,.9)")),
+        borderRadius: 2,
+        maxBarThickness: 22,
+      }],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      animation: reduceMotion ? false : { duration: 800, easing: "easeOutQuart" },
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: "rgba(13,15,19,.96)",
+          borderColor: "rgba(52,211,153,.35)",
+          borderWidth: 1,
+          titleColor: "#ece9e2",
+          bodyColor: "#cbc6ba",
+          padding: 10,
+          cornerRadius: 3,
+          displayColors: false,
+          callbacks: {
+            label: (c) => `净盈亏：${fmtUsd(c.parsed.y)}`,
+            afterLabel: (c) => `${counts[c.dataIndex]} 笔`,
+          },
+        },
+      },
+      scales: (() => {
+        const s = baseScale("");
+        s.y.ticks.callback = (v) => {
+          const a = Math.abs(v);
+          const t = a >= 1000 ? "$" + (a / 1000).toFixed(0) + "k" : "$" + a;
+          return v < 0 ? "-" + t : t;
+        };
+        return s;
+      })(),
+    },
+  });
+
+  if (charts.dailyVol) charts.dailyVol.destroy();
+  const vctx = $("#dailyVolChart").getContext("2d");
+  const vgrad = vctx.createLinearGradient(0, 0, 0, 240);
+  vgrad.addColorStop(0, "rgba(96,165,250,.85)");
+  vgrad.addColorStop(1, "rgba(96,165,250,.22)");
+  charts.dailyVol = new Chart(vctx, {
+    type: "bar",
+    data: {
+      labels,
+      datasets: [{
+        label: "成交手数",
+        data: lots,
+        backgroundColor: vgrad,
+        hoverBackgroundColor: "rgba(147,197,253,.95)",
+        borderRadius: 2,
+        maxBarThickness: 22,
+      }],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      animation: reduceMotion ? false : { duration: 800, easing: "easeOutQuart" },
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: "rgba(13,15,19,.96)",
+          borderColor: "rgba(96,165,250,.35)",
+          borderWidth: 1,
+          titleColor: "#ece9e2",
+          bodyColor: "#cbc6ba",
+          padding: 10,
+          cornerRadius: 3,
+          displayColors: false,
+          callbacks: {
+            label: (c) => `手数：${Number(c.parsed.y).toFixed(2)}`,
+            afterLabel: (c) => `${counts[c.dataIndex]} 笔`,
+          },
+        },
+      },
+      scales: baseScale(""),
     },
   });
 }
@@ -270,6 +369,7 @@ async function load() {
     renderInvestor(d);
     renderCards(d);
     renderCharts(d);
+    renderDaily(d);
     renderPositions(d);
     renderTrades(d);
   } catch (e) {

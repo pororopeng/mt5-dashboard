@@ -144,6 +144,18 @@ def build(acc, deals, positions, now, cfg=None):
         for m in sorted(month_pnl)
     ]
 
+    daily_map = {}
+    for t in closed:
+        day = dt(t["open_time"] if t["open_time"] else t["close_time"]).strftime("%Y-%m-%d")
+        row = daily_map.setdefault(day, {"pnl": 0.0, "lots": 0.0, "n": 0})
+        row["pnl"] += t["pnl"]
+        row["lots"] += t["volume"] or 0.0
+        row["n"] += 1
+    daily = [
+        {"d": day, "pnl": round(r["pnl"], 2), "lots": round(r["lots"], 2), "n": r["n"]}
+        for day, r in sorted(daily_map.items())
+    ][-90:]
+
     pos_rows = [
         {
             "symbol": p.symbol,
@@ -210,6 +222,7 @@ def build(acc, deals, positions, now, cfg=None):
         },
         "equity_curve": curve,
         "monthly": monthly,
+        "daily": daily,
         "positions": pos_rows,
         "trades": trade_rows,
     }

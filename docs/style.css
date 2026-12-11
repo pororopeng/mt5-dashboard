@@ -92,6 +92,9 @@ body { min-height: 100vh; }
 .page > *:nth-child(7) { animation-delay: 0.34s; }
 .page > *:nth-child(8) { animation-delay: 0.38s; }
 .page > *:nth-child(9) { animation-delay: 0.42s; }
+.page > *:nth-child(10) { animation-delay: 0.46s; }
+.page > *:nth-child(11) { animation-delay: 0.5s; }
+.page > *:nth-child(12) { animation-delay: 0.54s; }
 
 @keyframes rise {
   from { opacity: 0; transform: translateY(16px); }
@@ -454,9 +457,20 @@ body { min-height: 100vh; }
   vertical-align: middle;
 }
 .lg.dash { border-top: 1px dashed rgba(146, 141, 128, 0.5); }
+.lg.ok { border-top-color: #34d399; }
+.lg.bad { border-top-color: #f87171; }
+
+.daily {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.daily .panel { margin-bottom: 0; }
 
 .chart-wrap { position: relative; height: 250px; }
 .chart-wrap.xl { height: 312px; }
+.chart-wrap.sm { height: 216px; }
 
 /* ---------- investor ---------- */
 #investorPanel {
@@ -579,6 +593,7 @@ td.neg { color: var(--neg); }
 @media (max-width: 1020px) {
   .hero { grid-template-columns: 1fr; }
   .chart-wrap.xl { height: 280px; }
+  .daily { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 760px) {
